@@ -1,17 +1,6 @@
-enum EstadoEquipo {
-  DISPONIBLE = "disponible",
-  EN_REPARACION = "en reparación",
-}
-
-type Equipo = {
-  nombre: string;
-  tipo: string;
-  estado: EstadoEquipo;
-};
-
 export class Inventario {
   private static instancia: Inventario;
-  private equipos: Equipo[] = [];
+  private equipos: { nombre: string, tipo: string, estado: string }[] = []
 
   public static obtenerInstancia(): Inventario {
     if (!Inventario.instancia) {
@@ -21,7 +10,15 @@ export class Inventario {
     return Inventario.instancia;
   }
 
-  agregarEquipo(equipo: string): string {
-    this.equipos.push(equipo);
+  public agregarEquipo(nombre: string, tipo: string, estado: string) {
+    this.equipos.push({ nombre, tipo, estado })
+  }
+
+  public listarEquipo() {
+    return [...this.equipos]
   }
 }
+
+const inventario = Inventario.obtenerInstancia();
+inventario.agregarEquipo("Notebook", "Portatil", "disponible");
+console.log(inventario.listarEquipo());
